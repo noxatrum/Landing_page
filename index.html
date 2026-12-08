@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NoxAtrum — Monitoramento de mão de obra direta (DLE) em tempo real</title>
+  <meta name="description" content="DLE, Direct Labor Efficiency: do totem no posto ao dashboard da diretoria, a NoxAtrum mostra quem está produzindo agora e transforma apontamento em decisão.">
+  <meta name="theme-color" content="#E7E5DF">
+  <meta property="og:title" content="NoxAtrum — Você sabe quem está produzindo agora?">
+  <meta property="og:description" content="Monitoramento em tempo real da mão de obra direta, com totem, software de gestão e dashboard gerencial integrados ao ERP.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="topo">
+    <div class="wrap header-in">
+      <a class="brand" href="#topo" aria-label="NoxAtrum — início">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="1" y="1" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M1 22h12v9" fill="none" stroke="currentColor" stroke-width="2"/>
+          <circle cx="22" cy="10" r="4.2" fill="#D76A35"/>
+        </svg>
+        <span class="brand-name">NoxAtrum</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Principal">
+        <a href="#problema">Problema</a>
+        <a href="#solucao">Solução</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#indicadores">Indicadores</a>
+        <a href="#retorno">Retorno</a>
+        <a href="#arquitetura">Arquitetura</a>
+        <a href="#plataforma">Plataforma</a>
+        <a class="btn btn-sm" href="#contato">Agendar demonstração</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow reveal"><span class="dot"></span> DLE · Direct Labor Efficiency</p>
+          <h1 class="reveal">Você sabe quem está produzindo <em>agora?</em></h1>
+          <p class="lead reveal">Sem visibilidade da operação, a eficiência da mão de obra é só uma estimativa. O DLE da NoxAtrum mede presença, tempo efetivo e eficiência por posto, linha e turno, em tempo real, da fábrica até a diretoria.</p>
+          <div class="cta-row reveal">
+            <a class="btn" href="#contato">Agendar demonstração <span aria-hidden="true">→</span></a>
+            <a class="link-arrow" href="#como-funciona">Ver como funciona</a>
+          </div>
+          <dl class="hero-facts reveal">
+            <div><dt>Interface</dt><dd>100% web</dd></div>
+            <div><dt>Integração</dt><dd>ERP · RH · MES</dd></div>
+            <div><dt>Implantação</dt><dd>On-premises</dd></div>
+          </dl>
+        </div>
+
+        <figure class="hero-visual reveal" aria-label="Ilustração do totem operacional e do painel de indicadores">
+          <div class="plate">
+            <div class="plate-bar">
+              <span class="mono">TOTEM · LINHA 02</span>
+              <span class="mono" id="clock">--:--:--</span>
+            </div>
+            <div class="tiles" id="tiles" aria-hidden="true"></div>
+            <div class="plate-legend mono">
+              <span><i class="k k-ok"></i>Completo</span>
+              <span><i class="k k-part"></i>Parcial</span>
+              <span><i class="k k-off"></i>Sem operador</span>
+            </div>
+          </div>
+          <div class="plate plate-dark">
+            <div class="plate-bar"><span class="mono">DASHBOARD · TURNO 1</span><span class="mono tag">ILUSTRATIVO</span></div>
+            <div class="mini-kpis">
+              <div><span class="mono">Tempo efetivo</span><b>6h 42</b></div>
+              <div><span class="mono">Fora do posto</span><b>0h 38</b></div>
+              <div><span class="mono">Eficiência</span><b class="acc">81,4%</b></div>
+            </div>
+            <div class="bars" aria-hidden="true">
+              <span style="--h:58%"></span><span style="--h:66%"></span><span style="--h:63%"></span><span style="--h:74%"></span><span style="--h:70%"></span><span style="--h:81%"></span><span style="--h:77%"></span>
+            </div>
+          </div>
+          <figcaption class="mono">Fig. 01 — Totem e dashboard (interface ilustrativa)</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ FAIXA DE ÍNDICE ============ -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track mono">
+        <span>Tempo efetivo trabalhado</span><span>Tempo fora do posto</span><span>Eficiência por operador</span><span>Eficiência por linha</span><span>Eficiência por turno</span><span>Utilização da mão de obra</span><span>Presença operacional</span><span>Produtividade por equipe</span>
+        <span>Tempo efetivo trabalhado</span><span>Tempo fora do posto</span><span>Eficiência por operador</span><span>Eficiência por linha</span><span>Eficiência por turno</span><span>Utilização da mão de obra</span><span>Presença operacional</span><span>Produtividade por equipe</span>
+      </div>
+    </div>
+
+    <!-- ============ 01 PROBLEMA ============ -->
+    <section class="section" id="problema">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="sec-label mono">01 — O problema</p>
+          <h2 class="reveal">Ineficiência invisível custa caro, e nenhuma planilha mostra.</h2>
+        </header>
+        <ol class="problems">
+          <li class="reveal"><span class="mono">01</span><h3>Baixa rastreabilidade operacional</h3><p>Ninguém sabe ao certo quem operou o quê, e por quanto tempo.</p></li>
+          <li class="reveal"><span class="mono">02</span><h3>Sem visão da mão de obra em tempo real</h3><p>A fábrica é gerida com o retrato de ontem.</p></li>
+          <li class="reveal"><span class="mono">03</span><h3>Horas improdutivas não identificadas</h3><p>Pequenas perdas diárias somam um grande desperdício anual.</p></li>
+          <li class="reveal"><span class="mono">04</span><h3>Ausências nos postos que ninguém vê</h3><p>O posto fica vazio e a linha só percebe quando a produção cai.</p></li>
+          <li class="reveal"><span class="mono">05</span><h3>Dependência de apontamento manual</h3><p>Papel e digitação atrasam a informação e abrem espaço para erro.</p></li>
+          <li class="reveal"><span class="mono">06</span><h3>Decisão com informação atrasada</h3><p>O planejamento não fecha e a correção chega tarde.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 02 SOLUÇÃO ============ -->
+    <section class="section section-steel" id="solucao">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="sec-label mono">02 — A solução</p>
+          <h2 class="reveal">Monitoramento inteligente da mão de obra direta.</h2>
+        </header>
+        <p class="sec-intro reveal">Uma plataforma que conecta operadores, supervisores e gestores e acompanha a execução do trabalho enquanto ela acontece.</p>
+
+        <div class="trio">
+          <article class="trio-item reveal">
+            <div class="trio-top mono"><span>A</span><span>CHÃO DE FÁBRICA</span></div>
+            <h3>Totem inteligente</h3>
+            <ul>
+              <li>Tela touch de 24"</li>
+              <li>Reconhecimento facial na entrada e na saída</li>
+              <li>Identificação do posto ocupado</li>
+              <li>Status da linha e operadores ativos</li>
+            </ul>
+          </article>
+          <article class="trio-item reveal">
+            <div class="trio-top mono"><span>B</span><span>MOTOR DE CÁLCULO</span></div>
+            <h3>Software de gestão</h3>
+            <ul>
+              <li>Consolidação automática dos dados</li>
+              <li>Cálculo do DLE por posto, linha e turno</li>
+              <li>Integração com ERP</li>
+              <li>Indicadores em tempo real</li>
+            </ul>
+          </article>
+          <article class="trio-item reveal">
+            <div class="trio-top mono"><span>C</span><span>LIDERANÇA E DIRETORIA</span></div>
+            <h3>Dashboard gerencial</h3>
+            <ul>
+              <li>Visão completa da fábrica</li>
+              <li>Relatórios dinâmicos e interativos</li>
+              <li>Análise de eficiência operacional</li>
+              <li>Tendências de performance</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 03 COMO FUNCIONA ============ -->
+    <section class="section" id="como-funciona">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="sec-label mono">03 — Como funciona</p>
+          <h2 class="reveal">Do operador à decisão, em cinco passos automáticos.</h2>
+        </header>
+        <ol class="flow">
+          <li class="reveal"><span class="mono">01</span><h3>Operador</h3><p>Chega ao posto de trabalho.</p></li>
+          <li class="reveal"><span class="mono">02</span><h3>Identificação no totem</h3><p>Entrada registrada por reconhecimento facial.</p></li>
+          <li class="reveal"><span class="mono">03</span><h3>Validação da operação</h3><p>O sistema confirma posto, linha e turno.</p></li>
+          <li class="reveal"><span class="mono">04</span><h3>Dashboards e relatórios</h3><p>Atualização contínua em tempo real.</p></li>
+          <li class="reveal"><span class="mono">05</span><h3>Tomada de decisão</h3><p>Desvios identificados na hora, não no fechamento do mês.</p></li>
+        </ol>
+        <div class="flow-note reveal">
+          <span class="mono">TRÊS FONTES, UMA LEITURA</span>
+          <p>O DLE cruza as <strong>horas pagas</strong> (RH), as <strong>horas apontadas</strong> nos totens e as <strong>horas ganhas</strong> pela produção (ERP). Quando as três não fecham, a divergência aparece com a origem de cada número, e não escondida em um rateio.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 04 INDICADORES ============ -->
+    <section class="section section-dark" id="indicadores">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="sec-label mono">04 — Indicadores</p>
+          <h2 class="reveal">KPIs de alto valor para quem decide na indústria.</h2>
+        </header>
+        <div class="kpi-layout">
+          <ul class="kpis">
+            <li class="reveal"><span class="mono">K01</span>Tempo efetivo trabalhado</li>
+            <li class="reveal"><span class="mono">K02</span>Tempo fora do posto</li>
+            <li class="reveal"><span class="mono">K03</span>Eficiência do operador</li>
+            <li class="reveal"><span class="mono">K04</span>Eficiência por linha</li>
+            <li class="reveal"><span class="mono">K05</span>Eficiência por turno</li>
+            <li class="reveal"><span class="mono">K06</span>Utilização da mão de obra</li>
+            <li class="reveal"><span class="mono">K07</span>Presença operacional</li>
+            <li class="reveal"><span class="mono">K08</span>Produtividade por equipe</li>
+            <li class="reveal"><span class="mono">K09</span>Tendências de performance</li>
+          </ul>
+
+          <figure class="board reveal" aria-label="Ilustração do painel de eficiência por linha">
+            <div class="board-bar mono"><span>EFICIÊNCIA DE MÃO DE OBRA · POR LINHA</span><span class="tag">DADOS ILUSTRATIVOS</span></div>
+            <div class="board-rows">
+              <div class="row"><span class="mono">LINHA 01</span><div class="meter"><i style="--w:72%"></i></div><b class="mono">72%</b></div>
+              <div class="row"><span class="mono">LINHA 02</span><div class="meter"><i style="--w:58%"></i></div><b class="mono">58%</b></div>
+              <div class="row"><span class="mono">LINHA 03</span><div class="meter"><i style="--w:66%"></i></div><b class="mono">66%</b></div>
+              <div class="row"><span class="mono">LINHA 04</span><div class="meter"><i style="--w:81%"></i></div><b class="mono">81%</b></div>
+            </div>
+            <div class="board-foot mono"><span>Meta ▸ 80%</span><span>Atualizado ao vivo</span></div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 05 RETORNO ============ -->
+    <section class="section" id="retorno">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="sec-label mono">05 — Retorno</p>
+          <h2 class="reveal">Pequenos ganhos diários. Grandes resultados anuais.</h2>
+        </header>
+
+        <div class="roi">
+          <div class="roi-case reveal">
+            <p class="mono">EXEMPLO ILUSTRATIVO</p>
+            <p class="roi-big"><b>100</b> operadores<br>× <b>10 min</b> improdutivos recuperados por dia</p>
+            <p class="roi-res">= <b>1.000 minutos</b> por dia<br>= mais de <b>16 horas</b> produtivas recuperadas diariamente</p>
+            <blockquote>"A visibilidade gera controle. O controle gera produtividade."</blockquote>
+          </div>
+
+          <form class="calc reveal" id="calc" aria-label="Simulador de horas recuperadas">
+            <p class="mono">SIMULE PARA A SUA FÁBRICA</p>
+            <div class="calc-grid">
+              <label>Operadores na linha<input type="number" id="cOps" min="1" value="100" inputmode="numeric"></label>
+              <label>Minutos recuperados por operador/dia<input type="number" id="cMin" min="1" max="120" value="10" inputmode="numeric"></label>
+              <label>Dias úteis por mês<input type="number" id="cDays" min="1" max="31" value="22" inputmode="numeric"></label>
+              <label><span>Custo da hora (R$) <em>opcional</em></span><input type="number" id="cCost" min="0" step="0.01" placeholder="ex.: 35" inputmode="decimal"></label>
+            </div>
+            <dl class="calc-out" aria-live="polite">
+              <div><dt class="mono">Horas por dia</dt><dd id="oDay">—</dd></div>
+              <div><dt class="mono">Horas por mês</dt><dd id="oMonth">—</dd></div>
+              <div><dt class="mono">Equivale a (jornada de 8 h)</dt><dd><span id="oFte">—</span> <small>operadores em tempo integral</small></dd></div>
+              <div class="out-money" id="oMoneyBox" hidden><dt class="mono">Por ano</dt><dd id="oYear">—</dd></div>
+            </dl>
+            <p class="fine">Simulação ilustrativa, não é promessa de resultado. O ganho real depende da operação e é medido na implantação. Equivalência calculada com jornada de 8 h.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 06 ARQUITETURA ============ -->
+    <section class="section section-dark" id="arquitetura">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="sec-label mono">06 — Arquitetura</p>
+          <h2 class="reveal">Aberta a qualquer dispositivo de identificação. Instalada na sua infraestrutura.</h2>
+        </header>
+
+        <div class="arch">
+          <div class="arch-text reveal">
+            <h3>Core da aplicação</h3>
+            <ul>
+              <li>Cálculo do DLE</li>
+              <li>Conexão com o banco de dados</li>
+              <li>Integração com o front-end</li>
+            </ul>
+            <h3>Camada de abstração</h3>
+            <p>Trata os dados de diferentes dispositivos e métodos de acesso e identificação (facial, crachá, código de barras) e os conecta à API por webhook. Trocar ou somar um dispositivo não exige refazer o sistema.</p>
+            <h3>Dados na sua fábrica</h3>
+            <p>A solução roda em ambiente local (on-premises), na infraestrutura do cliente, com acesso pelo navegador.</p>
+          </div>
+
+          <figure class="arch-fig reveal">
+            <svg viewBox="0 0 720 470" role="img" aria-label="Diagrama: dispositivo físico envia webhook para a camada de tratamento, que alimenta a API; a API se conecta ao banco de dados e às interfaces de operador e gestão.">
+              <defs>
+                <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M0 0L10 5L0 10z" fill="#E7E5DF"/>
+                </marker>
+              </defs>
+              <!-- Front-end -->
+              <rect class="box-front" x="20" y="10" width="440" height="110"/>
+              <text class="lbl" x="38" y="34">FRONT-END</text>
+              <rect class="node" x="40" y="52" width="190" height="52"/><text class="nt" x="135" y="83" text-anchor="middle">UI Operador</text>
+              <rect class="node" x="250" y="52" width="190" height="52"/><text class="nt" x="345" y="83" text-anchor="middle">UIs Gestão</text>
+              <!-- Back-end -->
+              <rect class="box-back" x="20" y="190" width="440" height="270"/>
+              <text class="lbl lbl-acc" x="38" y="214">BACK-END</text>
+              <rect class="node node-core" x="40" y="246" width="170" height="56"/><text class="nt" x="125" y="279" text-anchor="middle">API · cálculo DLE</text>
+              <path class="node" d="M330 252a50 10 0 0 1 100 0v52a50 10 0 0 1-100 0z"/>
+              <path class="node-line" d="M330 252a50 10 0 0 0 100 0"/>
+              <text class="nt" x="380" y="288" text-anchor="middle">BD</text>
+              <rect class="node" x="40" y="380" width="230" height="60"/>
+              <text class="nt" x="155" y="406" text-anchor="middle">Camada de tratamento</text>
+              <text class="nt-sm" x="155" y="426" text-anchor="middle">abstração de dispositivos</text>
+              <!-- Device -->
+              <rect class="node node-dev" x="510" y="372" width="190" height="76"/>
+              <text class="nt-sm" x="605" y="402" text-anchor="middle">Dispositivo físico</text>
+              <text class="nt-sm" x="605" y="422" text-anchor="middle">de acesso / identificação</text>
+              <!-- Arrows -->
+              <line class="flow-line" x1="140" y1="104" x2="140" y2="244" marker-end="url(#ah)"/>
+              <line class="flow-line" x1="200" y1="246" x2="200" y2="106" marker-end="url(#ah)"/>
+              <line class="flow-line" x1="210" y1="266" x2="326" y2="266" marker-end="url(#ah)"/>
+              <line class="flow-line" x1="330" y1="288" x2="214" y2="288" marker-end="url(#ah)"/>
+              <line class="flow-line" x1="125" y1="378" x2="125" y2="304" marker-end="url(#ah)"/>
+              <line class="flow-line flow-acc" x1="508" y1="410" x2="274" y2="410" marker-end="url(#ah)"/>
+              <text class="lbl lbl-acc" x="410" y="402" text-anchor="middle">WEBHOOK</text>
+            </svg>
+            <figcaption class="mono">Fig. 02 — Fluxo de dados, do dispositivo ao dashboard</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 07 PLATAFORMA ============ -->
+    <section class="section" id="plataforma">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="sec-label mono">07 — Plataforma</p>
+          <h2 class="reveal">O DLE é o começo. A fábrica inteira cabe no mesmo ecossistema.</h2>
+        </header>
+        <p class="sec-intro reveal">Módulos para gestão de operações fabris e comerciais, que compartilham a mesma base e podem ser contratados separadamente ou em pacotes.</p>
+
+        <div class="pack-flagship reveal">
+          <div>
+            <span class="status status-live mono">DISPONÍVEL</span>
+            <h3>DLE Scanned Hours</h3>
+            <p>Monitoramento da mão de obra direta em tempo real: totem, software e dashboard.</p>
+          </div>
+          <a class="btn" href="#contato">Quero ver o DLE funcionando →</a>
+        </div>
+
+        <div class="packs">
+          <article class="pack reveal">
+            <span class="status mono">ROADMAP</span>
+            <h3>Lean &amp; Gestão à Vista</h3>
+            <ul><li>Sistema PIC (sugestões)</li><li>Melhorias contínuas (Kaizen)</li><li>Cruz da Segurança (EHS)</li><li>Quadro Q (qualidade)</li><li>PA Digital</li></ul>
+          </article>
+          <article class="pack reveal">
+            <span class="status mono">ROADMAP</span>
+            <h3>MES Lite</h3>
+            <ul><li>Gestão L2 (rotina e apontamento)</li><li>Capacidade de máquina</li><li>Controle de demanda</li><li>Manutenção predial</li></ul>
+          </article>
+          <article class="pack reveal">
+            <span class="status mono">ROADMAP</span>
+            <h3>WMS Lite</h3>
+            <ul><li>Estoque visível (WMS/MRP)</li><li>Controle de recebimento</li><li>Entrada e saída EXP</li></ul>
+          </article>
+          <article class="pack reveal">
+            <span class="status mono">ROADMAP</span>
+            <h3>RH Operacional</h3>
+            <ul><li>Gerenciamento de férias</li><li>Liberação de acesso HE digital</li><li>Matriz de habilidade digital</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 08 BENEFÍCIOS ============ -->
+    <section class="section section-steel" id="beneficios">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="sec-label mono">08 — Resultado para o cliente</p>
+          <h2 class="reveal">Três níveis da fábrica, no mesmo dado.</h2>
+        </header>
+        <div class="levels">
+          <article class="level reveal">
+            <span class="mono">N1</span><h3>Operação</h3>
+            <ul><li>Maior disciplina operacional</li><li>Padronização dos apontamentos</li><li>Acompanhamento em tempo real</li></ul>
+          </article>
+          <article class="level reveal">
+            <span class="mono">N2</span><h3>Liderança</h3>
+            <ul><li>Decisão rápida</li><li>Identificação imediata de desvios</li><li>Melhor balanceamento da equipe</li></ul>
+          </article>
+          <article class="level reveal">
+            <span class="mono">N3</span><h3>Gestão</h3>
+            <ul><li>Dados confiáveis</li><li>Maior produtividade</li><li>Melhor utilização dos recursos</li><li>Base para melhoria contínua</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTATO ============ -->
+    <section class="section contact" id="contato">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <p class="sec-label mono">09 — Próximo passo</p>
+          <h2 class="reveal">Leve sua gestão operacional para o próximo nível.</h2>
+          <ol class="three reveal">
+            <li>Transforme apontamentos em informação.</li>
+            <li>Transforme informação em decisões.</li>
+            <li>Transforme decisões em produtividade.</li>
+          </ol>
+        </div>
+
+        <form class="form reveal" id="leadForm" novalidate>
+          <p class="mono">AGENDAR DEMONSTRAÇÃO</p>
+          <div class="f-row">
+            <label>Nome<input name="nome" type="text" autocomplete="name" required></label>
+            <label>Cargo<input name="cargo" type="text" autocomplete="organization-title"></label>
+          </div>
+          <div class="f-row">
+            <label>Empresa<input name="empresa" type="text" autocomplete="organization" required></label>
+            <label>Nº de operadores (aprox.)<input name="operadores" type="number" min="1" inputmode="numeric"></label>
+          </div>
+          <div class="f-row">
+            <label>E-mail corporativo<input name="email" type="email" autocomplete="email" required></label>
+            <label>WhatsApp / telefone<input name="telefone" type="tel" autocomplete="tel"></label>
+          </div>
+          <label>Qual é o maior desafio hoje?<textarea name="mensagem" rows="3" placeholder="Ex.: ausências nos postos, apontamento manual, eficiência por turno…"></textarea></label>
+          <label class="check"><input type="checkbox" name="lgpd" required> Autorizo o contato da NoxAtrum sobre esta solicitação, conforme a LGPD.</label>
+          <button class="btn btn-block" type="submit">Enviar solicitação <span aria-hidden="true">→</span></button>
+          <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="wrap foot-in">
+      <div>
+        <a class="brand" href="#topo"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2"/><path d="M1 22h12v9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="22" cy="10" r="4.2" fill="#D76A35"/></svg><span class="brand-name">NoxAtrum</span></a>
+        <p class="mono foot-sub">NoxAtrum Technologies · NAT</p>
+      </div>
+      <p class="foot-desc">Soluções digitais com interface web para gestão de operações fabris e comerciais.</p>
+      <p class="mono foot-copy">© <span id="year">2026</span> NoxAtrum Technologies. São Paulo, SP.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
