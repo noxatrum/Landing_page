@@ -1,7 +1,4 @@
-﻿/* =========================================================
-   NoxAtrum — landing page
-   Configure aqui os canais de contato antes de publicar.
-   ========================================================= */
+﻿
 const CONFIG = {
   // E-mail que recebe as solicitações (usado se formEndpoint estiver vazio)
   email: "noxatrumtechnologies@gmail.com",
